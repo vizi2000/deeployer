@@ -2,6 +2,9 @@
 
 ```
 gitops/
+├── argocd
+│   ├── argocd-ingress.yaml
+│   └── kustomization.yaml
 ├── base
 │   ├── kustomization.yaml
 │   └── wordpress-stack.yaml
@@ -14,6 +17,7 @@ gitops/
 ## Usage
 
 Use the `base` package for common components (MariaDB, WordPress, ingress, certificates).
+The `argocd` overlay keeps the Argo CD ingress configuration under Git control.
 
 Each environment overlays the base with environment specific tweaks (`patches.yaml`).
 
