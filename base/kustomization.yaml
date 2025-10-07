@@ -3,3 +3,4 @@ kind: Kustomization
 namespace: default
 resources:
   - wordpress-stack.yaml
+  - plugin-config.yaml

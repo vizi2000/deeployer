@@ -106,10 +106,25 @@ spec:
       initContainers:
       - name: clone-plugins
         image: alpine/git
+        envFrom:
+        - configMapRef:
+            name: wordpress-plugin-config
         command:
         - sh
         - -c
-        - git clone https://github.com/vizi2000/transkrypt.git /tmp/transkrypt && cp -R /tmp/transkrypt/wordpress-plugin/transcribe-files /var/www/html/wp-content/plugins/
+        - |
+          set -eu
+          : "${REPO_URL:?Missing REPO_URL}"
+          : "${PLUGIN_PATH:?Missing PLUGIN_PATH}"
+          BRANCH="${PLUGIN_BRANCH:-main}"
+          TMPDIR="$(mktemp -d)"
+          git clone --depth 1 --branch "${BRANCH}" "${REPO_URL}" "${TMPDIR}"
+          if [ ! -d "${TMPDIR}/${PLUGIN_PATH}" ]; then
+            echo "Plugin path ${TMPDIR}/${PLUGIN_PATH} not found" >&2
+            exit 1
+          fi
+          cp -R "${TMPDIR}/${PLUGIN_PATH}" /var/www/html/wp-content/plugins/
+          rm -rf "${TMPDIR}"
         volumeMounts:
         - name: wordpress-persistent-storage
           mountPath: /var/www/html/wp-content

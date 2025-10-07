@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: wordpress-plugin-config
+  namespace: default
+data:
+  REPO_URL: https://github.com/vizi2000/transkrypt.git
+  PLUGIN_PATH: wordpress-plugin/transcribe-files
+  PLUGIN_BRANCH: main
