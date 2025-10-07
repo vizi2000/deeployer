@@ -146,13 +146,13 @@ spec:
           mountPath: /var/www/html/wp-content
         readinessProbe:
           httpGet:
-            path: /wp-login.php
+            path: /
             port: wordpress
           initialDelaySeconds: 20
           periodSeconds: 10
         livenessProbe:
           httpGet:
-            path: /wp-login.php
+            path: /
             port: wordpress
           initialDelaySeconds: 60
           periodSeconds: 20
