@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: plugin-deployer
+  namespace: deployer
+spec:
+  selector:
+    app: plugin-deployer
+  ports:
+  - name: http
+    port: 80
+    targetPort: http

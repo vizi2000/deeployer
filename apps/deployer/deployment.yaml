@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plugin-deployer
+  namespace: deployer
+  labels:
+    app: plugin-deployer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: plugin-deployer
+  template:
+    metadata:
+      labels:
+        app: plugin-deployer
+    spec:
+      containers:
+      - name: web
+        image: python:3.11-slim
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: GITOPS_REPO_URL
+          value: git://gitops-git-daemon.gitops-system.svc.cluster.local/gitops.git
+        - name: GIT_AUTHOR_NAME
+          value: Auto Deployer
+        - name: GIT_AUTHOR_EMAIL
+          value: autodeployer@borg.tools
+        ports:
+        - containerPort: 8000
+          name: http
+        resources:
+          requests:
+            cpu: 100m
+            memory: 256Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        volumeMounts:
+        - name: app-code
+          mountPath: /app
+        command:
+        - /bin/sh
+        - -c
+        - |
+          set -e
+          apt-get update && apt-get install -y --no-install-recommends git && \
+          pip install --no-cache-dir -r /app/requirements.txt && \
+          uvicorn app:app --host 0.0.0.0 --port 8000
+      volumes:
+      - name: app-code
+        configMap:
+          name: plugin-deployer-code
+          items:
+          - key: app.py
+            path: app.py
+          - key: requirements.txt
+            path: requirements.txt
+          - key: templates/index.html
+            path: templates/index.html

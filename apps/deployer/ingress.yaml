@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: plugin-deployer
+  namespace: deployer
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-production
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - deploy.borg.tools
+    secretName: deploy-borg-tools-tls
+  rules:
+  - host: deploy.borg.tools
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: plugin-deployer
+            port:
+              number: 80
