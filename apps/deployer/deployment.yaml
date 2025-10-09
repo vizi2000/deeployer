@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: python:3.11-slim
+        image: deeployer.borg.tools/deeployer:latest
         imagePullPolicy: IfNotPresent
         env:
         - name: GITOPS_REPO_URL
@@ -39,22 +39,5 @@ spec:
         volumeMounts:
         - name: app-code
           mountPath: /app
-        command:
-        - /bin/sh
-        - -c
-        - |
-          set -e
-          apt-get update && apt-get install -y --no-install-recommends git && \
-          pip install --no-cache-dir -r /app/requirements.txt && \
-          uvicorn app:app --host 0.0.0.0 --port 8000
-      volumes:
-      - name: app-code
-        configMap:
-          name: plugin-deployer-code
-          items:
-          - key: app.py
-            path: app.py
-          - key: requirements.txt
-            path: requirements.txt
-          - key: templates/index.html
-            path: templates/index.html
+
+
