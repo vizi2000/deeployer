@@ -39,5 +39,12 @@ spec:
         volumeMounts:
         - name: app-code
           mountPath: /app
+        - name: a0data-volume
+          mountPath: /a0data
+      volumes:
+      - name: a0data-volume
+        hostPath:
+          path: /home/vizi/a0data/
+          type: DirectoryOrCreate
 
 
